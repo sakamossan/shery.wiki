@@ -22,3 +22,27 @@ WHERE
 ORDER BY item.review_count DESC
 ;
 ```
+
+### ジャンルごとの商品点数
+
+```sql
+SELECT
+    genre.name,
+    COUNT(genre.name)
+FROM rakuten_genre genre
+  JOIN rakuten_item_genres i_g ON genre.id  = i_g.genre_id
+  JOIN rakuten_item item       ON item.code = i_g.item_id
+WHERE genre.name IN (
+    'ウェットフード',
+    'ドライフード',
+    'ガム',
+    'おやつ',
+    'サプリ',
+    '水',
+    'ミルク',
+    '離乳食',
+    'その他'
+)
+GROUP BY genre.name
+;
+```
